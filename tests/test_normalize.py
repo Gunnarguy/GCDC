@@ -45,7 +45,11 @@ def test_resolve_hero_identities_matches_aliases() -> None:
         ]
     )
 
-    heroes_df = resolve_hero_identities(strategy_df, namuwiki_df)
+    unitdata_df = pd.DataFrame(
+        [{"name": "Ronan", "unit_class": "Tank", "job_type": "Base"}]
+    )
+
+    heroes_df = resolve_hero_identities(strategy_df, namuwiki_df, unitdata_df)
 
     assert len(heroes_df.index) == 1
     assert heroes_df.iloc[0]["name_ko"] == "로난"
@@ -96,7 +100,15 @@ def test_resolve_hero_identities_ignores_variant_duplicates() -> None:
         ]
     )
 
-    heroes_df = resolve_hero_identities(strategy_df, namuwiki_df)
+    unitdata_df = pd.DataFrame(
+        [
+            {"name": "Ronan", "unit_class": "Tank", "job_type": "Base"},
+            {"name": "Ronan", "unit_class": "Tank", "job_type": "Base"},
+            {"name": "Ronan", "unit_class": "Tank", "job_type": "Awaken"},
+        ]
+    )
+
+    heroes_df = resolve_hero_identities(strategy_df, namuwiki_df, unitdata_df)
 
     assert len(heroes_df.index) == 1
     assert heroes_df.iloc[0]["name_en"] == "Ronan"
@@ -642,6 +654,7 @@ def test_build_database_persists_system_references_and_release_history(
         pd.DataFrame(columns=["trait_name", "description", "rank", "source_page"]),
         pd.DataFrame(columns=["skill_name", "description", "source_page"]),
         scoped_settings,
+        {},
     )
 
     with sqlite3.connect(scoped_settings.database_path) as connection:
