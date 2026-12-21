@@ -25,8 +25,8 @@ rankings, scores the meta in SQLite and shows it in a Streamlit explorer.
   browser through Stlite).
 - `tests/`, `notebooks/analysis.ipynb`, `streamlit_app.py`.
 
-`README.md` has the quick start and both hosting paths. `.github/copilot-instructions.md` holds the same working
-rules for Copilot; keep the two in step.
+`README.md` has the quick start and both hosting paths. `.github/copilot-instructions.md` holds older working
+rules for Copilot and differs from this file (no `.env` or push rule); where they disagree, this file wins.
 
 ## Rules
 
