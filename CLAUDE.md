@@ -10,6 +10,10 @@ make lint && make test
 
 - Last recorded: 44 of 44 tests pass [commit of 2026-12-17]. Duration not measured yet: record it here after the
   next run.
+- If pytest sits with no output, iCloud has evicted `.venv`: on 2026-12-21 it held 23,452 of 23,614 files as
+  placeholders and the run was stopped at 280 s with no result [measured]. Count them with
+  `find .venv -type f -flags +dataless | wc -l`. Reading them back ran at about 530 files a minute, so a new
+  environment outside `~/Documents` may be quicker.
 - `make bootstrap` creates `.venv` when it is missing.
 - The scrapers need the network and are not part of verify. Run `make pipeline` only when he asks for fresh data.
 
